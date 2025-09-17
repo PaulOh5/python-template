@@ -1,0 +1,131 @@
+[tool.poetry]
+packages = [{include = "app"}]
+name = "YOUR APP NAME"
+version = "0.1.0"
+description = ""
+authors = ["YOUR_NAME <YOUR@EMAIL.COM>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = ">=3.12"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.4.2"
+pytest-asyncio = "^1.1.0"
+pytest-cov = "^6.3.0"
+black = "^25.1.0"
+ruff = "^0.13.0"
+pyright = "^1.1.405"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.black]
+line-length = 88
+target-version = ['py312']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+    \.git
+  | \.venv
+  | \.env
+  | alembic/versions
+)/
+'''
+
+[tool.ruff]
+# 기본 설정
+line-length = 88
+target-version = "py312"
+
+# 포함할 파일 패턴
+include = ["*.py", "*.pyi", "**/pyproject.toml", "*.ipynb"]
+
+# 제외할 디렉토리/파일
+exclude = [
+    ".bzr",
+    ".direnv",
+    ".eggs",
+    ".git",
+    ".git-rewrite",
+    ".hg",
+    ".mypy_cache",
+    ".nox",
+    ".pants.d",
+    ".pytype",
+    ".ruff_cache",
+    ".svn",
+    ".tox",
+    ".venv",
+    "__pypackages__",
+    "_build",
+    "buck-out",
+    "build",
+    "dist",
+    "node_modules",
+    "venv",
+    "alembic/versions",
+    "migrations"
+]
+
+[tool.ruff.lint]
+# 활성화할 규칙들 (flake8 + isort + 추가 규칙들)
+select = [
+    "E",     # pycodestyle errors
+    "W",     # pycodestyle warnings  
+    "F",     # pyflakes
+    "I",     # isort
+    "N",     # pep8-naming
+    "UP",    # pyupgrade
+    "B",     # flake8-bugbear
+    "C4",    # flake8-comprehensions
+    "SIM",   # flake8-simplify
+]
+
+# 파일별 무시 규칙
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
+"tests/*" = [
+    "E402", 
+    "F401",
+    "E501"
+]
+
+# isort 설정 (ruff에 내장)
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+split-on-trailing-comma = true
+
+[tool.bandit]
+exclude_dirs = ["tests", "alembic/versions"]
+skips = ["B101", "B601", "B104", "B105"]
+
+[tool.pyright]
+include = ["app"]
+exclude = [
+    "**/node_modules",
+    "**/__pycache__",
+    "alembic/versions",
+    "tests"
+]
+reportMissingImports = true
+reportMissingTypeStubs = false
+pythonVersion = "3.12"
+pythonPlatform = "Linux"
+typeCheckingMode = "basic"
+reportUnknownMemberType = false
+reportUnknownArgumentType = false
+reportUnknownVariableType = false
+reportUnknownParameterType = false
+reportMissingParameterType = false
+reportMissingReturnType = false
+reportUntypedFunctionDecorator = false
+reportUntypedClassDecorator = false
+reportUntypedBaseClass = false
+reportUntypedNamedTuple = false
+reportPrivateUsage = false
+reportConstantRedefinition = false
+reportIncompatibleMethodOverride = false
+reportIncompatibleVariableOverride = false
+reportOverlappingOverload = false
